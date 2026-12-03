@@ -1,0 +1,126 @@
+/* =========================
+   SMARTMONEY INSIGHT
+========================= */
+
+.simulator-result-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.smart-insight {
+  padding: 24px;
+
+  border: 1px solid rgba(180, 255, 70, 0.18);
+  border-radius: 16px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(180, 255, 70, 0.055),
+    rgba(255, 255, 255, 0.015)
+  );
+}
+
+.smart-insight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.smart-insight-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #b4ff46;
+}
+
+.smart-insight-risk {
+  padding: 5px 10px;
+
+  border-radius: 999px;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.smart-insight h3 {
+  margin: 0 0 10px;
+
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.smart-insight h3 span {
+  color: #b4ff46;
+}
+
+.smart-insight-description {
+  margin: 0;
+
+  color: #9ca7a2;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.smart-insight-stats {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 10px;
+
+  margin-top: 20px;
+}
+
+.smart-insight-stat {
+  padding: 14px;
+
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+
+  background: rgba(0, 0, 0, 0.16);
+}
+
+.smart-insight-stat span {
+  display: block;
+
+  margin-bottom: 6px;
+
+  font-size: 11px;
+
+  color: #7f8b86;
+}
+
+.smart-insight-stat strong {
+  display: block;
+
+  font-size: 14px;
+
+  color: #f1f5f3;
+}
+
+.smart-insight-stat .insight-profit {
+  color: #b4ff46;
+}
+
+.smart-insight-note {
+  margin-top: 16px;
+
+  padding: 12px 14px;
+
+  border-radius: 9px;
+
+  background: rgba(0, 0, 0, 0.2);
+
+  color: #87928d;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+}

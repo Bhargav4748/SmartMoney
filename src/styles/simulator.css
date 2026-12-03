@@ -1,0 +1,1515 @@
+/* =========================================================
+   SMARTMONEY SIMULATOR
+========================================================= */
+
+.simulator-section {
+  padding: 100px 0;
+}
+
+.simulator-description {
+  margin-top: 15px;
+  color: #89958f;
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   FORM + RESULT LAYOUT
+========================================================= */
+
+.simulator-container {
+  width: 100%;
+  display: grid;
+  gap: 25px;
+  margin-top: 50px;
+}
+
+/* Before calculation:
+   Form gets the complete width */
+
+.simulator-form-only {
+  grid-template-columns: 1fr;
+}
+
+/* After calculation:
+   Form + SmartMoney Estimate */
+
+.simulator-has-result {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+}
+
+
+/* =========================================================
+   SIMULATOR FORM
+========================================================= */
+
+.simulator-form {
+  width: 100%;
+  min-width: 0;
+
+  border: 1px solid #293630;
+  border-radius: 18px;
+
+  background: #101714;
+
+  padding: 35px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   FORM INPUTS
+========================================================= */
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.input-group label {
+  color: #aeb9b4;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+
+  padding: 14px 15px;
+
+  border: 1px solid #35443d;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #0b0f0e;
+  color: #f4f7f5;
+
+  font-size: 15px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: #b8f35b;
+
+  box-shadow:
+    0 0 0 2px
+    rgba(184, 243, 91, 0.08);
+}
+
+.input-group input::placeholder {
+  color: #59645f;
+}
+
+
+/* =========================================================
+   SELECT DROPDOWNS
+========================================================= */
+
+.input-group select {
+  width: 100%;
+
+  padding: 14px 15px;
+
+  border: 1px solid #35443d;
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #0b0f0e;
+  color: #f4f7f5;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.input-group select:hover {
+  border-color: #596b62;
+}
+
+.input-group select:focus {
+  border-color: #b8f35b;
+
+  box-shadow:
+    0 0 0 2px
+    rgba(184, 243, 91, 0.08);
+}
+
+.input-group select option {
+  background: #101714;
+  color: #f4f7f5;
+}
+
+
+/* =========================================================
+   FORM ROW
+========================================================= */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1fr);
+
+  gap: 20px;
+}
+
+
+/* =========================================================
+   RATE STATUS
+========================================================= */
+
+.rate-status {
+  display: block;
+
+  margin-top: 1px;
+
+  font-size: 11px;
+
+  color: #8fa099;
+
+  font-style: italic;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   RISK BOX
+========================================================= */
+
+.risk-box {
+  width: 100%;
+
+  padding: 18px 20px;
+
+  border: 1px solid #293b32;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 243, 91, 0.045),
+      rgba(11, 15, 14, 0.8)
+    );
+
+  margin-top: 2px;
+}
+
+.risk-box-header {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 8px;
+}
+
+.risk-label {
+  color: #d7dfdb;
+
+  font-size: 14px;
+
+  font-weight: 600;
+}
+
+.risk-value {
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.risk-description {
+  margin: 0;
+
+  color: #89958f;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   RISK COLORS
+========================================================= */
+
+.risk-low {
+  color: #b8f35b;
+}
+
+.risk-moderate {
+  color: #f0c85a;
+}
+
+.risk-moderate-high {
+  color: #f0a34a;
+}
+
+.risk-high {
+  color: #ff6b6b;
+}
+
+
+/* =========================================================
+   CALCULATE BUTTON
+========================================================= */
+
+.calculate-btn {
+  width: 100%;
+
+  margin-top: 2px;
+}
+
+
+/* =========================================================
+   RESULT WRAPPER
+========================================================= */
+
+.simulator-result-wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+
+/* =========================================================
+   SMARTMONEY ESTIMATE
+========================================================= */
+
+.smart-insight {
+  width: 100%;
+  min-width: 0;
+
+  padding: 30px;
+
+  border: 1px solid
+    rgba(184, 243, 91, 0.32);
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(184, 243, 91, 0.075),
+      rgba(16, 23, 20, 0.98)
+    );
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================================================
+   ESTIMATE HEADER
+========================================================= */
+
+.smart-insight-top {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  margin-bottom: 25px;
+}
+
+.smart-insight-label {
+  color: #b8f35b;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.smart-insight-risk {
+  flex-shrink: 0;
+
+  padding: 8px 12px;
+
+  border-radius: 999px;
+
+  background:
+    rgba(255, 255, 255, 0.06);
+
+  color: #b8f35b;
+
+  font-size: 11px;
+
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   TOTAL RECEIVED
+========================================================= */
+
+.estimate-total {
+  padding-bottom: 25px;
+
+  border-bottom:
+    1px solid #33423b;
+}
+
+.estimate-total span {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #89958f;
+
+  font-size: 12px;
+}
+
+.estimate-total strong {
+  display: block;
+
+  color: #f4f7f5;
+
+  font-size: 36px;
+
+  line-height: 1.15;
+
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   ESTIMATE DETAILS
+========================================================= */
+
+.estimate-details {
+  width: 100%;
+
+  margin-top: 5px;
+}
+
+.estimate-detail-row {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 16px 0;
+
+  border-bottom:
+    1px solid #293630;
+}
+
+.estimate-detail-row span {
+  color: #89958f;
+
+  font-size: 12px;
+}
+
+.estimate-detail-row strong {
+  color: #f4f7f5;
+
+  font-size: 13px;
+
+  font-weight: 600;
+
+  text-align: right;
+
+  overflow-wrap: anywhere;
+}
+
+.estimate-detail-row .estimate-profit {
+  color: #b8f35b;
+}
+
+.estimate-risk {
+  color: #b8f35b !important;
+}
+
+
+/* =========================================================
+   WHY THIS RESULT
+========================================================= */
+
+.estimate-explanation {
+  margin-top: 24px;
+}
+
+.estimate-section-title {
+  margin-bottom: 10px;
+
+  color: #f1f5f3;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 1.5px;
+}
+
+.estimate-explanation p {
+  margin: 0;
+
+  color: #89958f;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   IMPORTANT INFORMATION
+========================================================= */
+
+.estimate-caution {
+  margin-top: 20px;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  background:
+    rgba(11, 15, 14, 0.72);
+}
+
+.estimate-caution-title {
+  margin-bottom: 7px;
+
+  color: #b8f35b;
+
+  font-size: 11px;
+
+  font-weight: 700;
+}
+
+.estimate-caution p {
+  margin: 0;
+
+  color: #89958f;
+
+  font-size: 11px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   COMPARISON SECTION
+========================================================= */
+
+.comparison-section {
+  width: 100%;
+
+  margin-top: 25px;
+}
+
+
+/* =========================================================
+   COMPARISON CARD
+========================================================= */
+
+.investment-comparison-card {
+  width: 100%;
+  min-width: 0;
+
+  padding: 35px;
+
+  border: 1px solid #293630;
+
+  border-radius: 18px;
+
+  background: #101714;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   COMPARISON HEADING
+========================================================= */
+
+.investment-comparison-heading {
+  margin-bottom: 25px;
+}
+
+.investment-comparison-eyebrow {
+  margin-bottom: 10px;
+
+  color: #b8f35b;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  letter-spacing: 2px;
+}
+
+.investment-comparison-heading h3 {
+  margin: 0 0 10px;
+
+  color: #f4f7f5;
+
+  font-size: 28px;
+
+  line-height: 1.2;
+}
+
+.investment-comparison-heading p {
+  margin: 0;
+
+  color: #89958f;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   TABLE WRAPPER
+========================================================= */
+
+.comparison-table-wrapper {
+  width: 100%;
+
+  overflow-x: auto;
+
+  border:
+    1px solid #293630;
+
+  border-radius: 12px;
+
+  background: #0d1310;
+}
+
+
+/* =========================================================
+   ACTUAL TABLE
+========================================================= */
+
+.comparison-table {
+  width: 100%;
+
+  min-width: 720px;
+
+  border-collapse: collapse;
+
+  table-layout: fixed;
+}
+
+
+/* =========================================================
+   TABLE HEADER
+========================================================= */
+
+.comparison-table thead {
+  background:
+    rgba(184, 243, 91, 0.035);
+}
+
+.comparison-table th {
+  padding: 15px 18px;
+
+  border-bottom:
+    1px solid #33423b;
+
+  color: #89958f;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  text-align: left;
+
+  white-space: nowrap;
+}
+
+
+/* Column widths */
+
+.comparison-table th:nth-child(1) {
+  width: 27%;
+}
+
+.comparison-table th:nth-child(2) {
+  width: 14%;
+}
+
+.comparison-table th:nth-child(3) {
+  width: 17%;
+}
+
+.comparison-table th:nth-child(4) {
+  width: 21%;
+}
+
+.comparison-table th:nth-child(5) {
+  width: 21%;
+}
+
+
+/* =========================================================
+   TABLE BODY
+========================================================= */
+
+.comparison-table td {
+  padding: 17px 18px;
+
+  border-bottom:
+    1px solid #26342e;
+
+  color: #f4f7f5;
+
+  font-size: 13px;
+
+  vertical-align: middle;
+}
+
+.comparison-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================================
+   SELECTED ROW
+========================================================= */
+
+.comparison-selected-row {
+  background:
+    rgba(184, 243, 91, 0.035);
+}
+
+.comparison-selected-row td:first-child {
+  border-left:
+    2px solid #b8f35b;
+}
+
+
+/* =========================================================
+   INVESTMENT NAME
+========================================================= */
+
+.comparison-investment {
+  font-weight: 500;
+}
+
+.comparison-investment-name {
+  color: #f4f7f5;
+
+  font-weight: 600;
+}
+
+.comparison-selected {
+  display: inline-block;
+
+  margin-top: 5px;
+
+  color: #b8f35b;
+
+  font-size: 8px;
+
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   TABLE VALUES
+========================================================= */
+
+.comparison-value {
+  color: #f4f7f5;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+.comparison-profit {
+  color: #b8f35b;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   COMPARISON RISK
+========================================================= */
+
+.comparison-risk {
+  font-weight: 600;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   COMPARISON NOTE
+========================================================= */
+
+.comparison-note {
+  margin-top: 20px;
+
+  padding: 16px 18px;
+
+  border:
+    1px solid rgba(184, 243, 91, 0.08);
+
+  border-radius: 10px;
+
+  background: #0b0f0e;
+
+  color: #89958f;
+
+  font-size: 11px;
+
+  line-height: 1.65;
+}
+
+.comparison-note strong {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #b8f35b;
+
+  font-size: 11px;
+}
+
+.comparison-note p {
+  margin: 0 0 6px;
+}
+
+.comparison-note p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1024px) {
+
+  .simulator-has-result {
+    grid-template-columns: 1fr;
+  }
+
+  .simulator-form {
+    padding: 30px;
+  }
+
+  .smart-insight {
+    padding: 30px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .simulator-section {
+    padding: 70px 0;
+  }
+
+  .simulator-container {
+    margin-top: 35px;
+
+    gap: 20px;
+  }
+
+  .simulator-has-result {
+    grid-template-columns: 1fr;
+  }
+
+  .simulator-form {
+    padding: 24px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-insight {
+    padding: 24px;
+  }
+
+  .estimate-total strong {
+    font-size: 32px;
+  }
+
+  .investment-comparison-card {
+    padding: 24px;
+  }
+
+  .investment-comparison-heading h3 {
+    font-size: 25px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .simulator-form {
+    padding: 20px;
+  }
+
+  .smart-insight {
+    padding: 20px;
+  }
+
+  .smart-insight-top {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .estimate-total strong {
+    font-size: 28px;
+  }
+
+  .estimate-detail-row {
+    gap: 12px;
+  }
+
+  .investment-comparison-card {
+    padding: 20px;
+  }
+
+  .comparison-table {
+    min-width: 680px;
+  }
+
+  .comparison-table th,
+  .comparison-table td {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+} 
+
+/* =========================================================
+   FLOATING FINANCIAL CALCULATOR
+========================================================= */
+
+.smartmoney-calculator-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 120;
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(184,243,91,.45);
+  border-radius: 16px;
+  background: #101813;
+  color: #b8f35b;
+  box-shadow: 0 14px 35px rgba(0,0,0,.35);
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease, color .2s ease;
+}
+
+.smartmoney-calculator-fab:hover {
+  transform: translateY(-3px);
+  background: #b8f35b;
+  color: #071006;
+}
+
+.smartmoney-calculator-fab span {
+  font-size: 20px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.smartmoney-calculator-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.smartmoney-calculator-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: rgba(3,7,5,.72);
+  backdrop-filter: blur(7px);
+  cursor: pointer;
+}
+
+.smartmoney-calculator-modal {
+  position: relative;
+  width: min(900px, 100%);
+  max-height: min(92vh, 900px);
+  overflow: auto;
+  padding: 30px;
+  border: 1px solid rgba(184,243,91,.18);
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 0 0, rgba(184,243,91,.07), transparent 32%),
+    linear-gradient(145deg, #0d1511 0%, #09100d 100%);
+  box-shadow: 0 35px 100px rgba(0,0,0,.58), 0 0 0 1px rgba(255,255,255,.02) inset;
+}
+
+.smartmoney-calculator-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #202d27;
+}
+
+.smartmoney-calculator-header > div > span {
+  color: #b8f35b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+.smartmoney-calculator-header h2 {
+  margin: 6px 0 5px;
+  color: #f3f7f4;
+  font-size: 27px;
+}
+
+.smartmoney-calculator-header p {
+  margin: 0;
+  color: #7d8a83;
+  font-size: 11px;
+}
+
+.smartmoney-calculator-close {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  align-self: flex-start;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #33443a;
+  border-radius: 10px;
+  background: #101813;
+  color: #aab6af;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.smartmoney-calculator-close:hover {
+  border-color: #b8f35b;
+  color: #b8f35b;
+}
+
+.smartmoney-calculator-modal .simulator-container {
+  margin-top: 0;
+}
+
+.smartmoney-calculator-modal .simulator-form {
+  padding: 25px;
+}
+
+.smartmoney-calculator-note {
+  margin: 14px 0 0;
+  color: #65736b;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .smartmoney-calculator-fab {
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .smartmoney-calculator-overlay {
+    padding: 12px;
+  }
+
+  .smartmoney-calculator-modal {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .smartmoney-calculator-header h2 {
+    font-size: 22px;
+  }
+}
+
+/* =========================================================
+   SMARTMONEY CALCULATOR — REFINED ICON / HEADER
+========================================================= */
+
+.smartmoney-calculator-fab {
+  border-radius: 15px;
+}
+
+.calculator-fab-icon,
+.smartmoney-calculator-title-icon {
+  position: relative;
+  display: block;
+  width: 23px;
+  height: 26px;
+  border: 2px solid currentColor;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.calculator-fab-screen {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  height: 5px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+}
+
+.calculator-fab-keys {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, 4px);
+  gap: 3px;
+  justify-content: center;
+}
+
+.calculator-fab-keys i {
+  display: block;
+  width: 4px;
+  height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.smartmoney-calculator-header {
+  position: relative;
+  align-items: center;
+  padding-right: 46px;
+}
+
+.smartmoney-calculator-title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.smartmoney-calculator-title-icon {
+  display: grid;
+  width: 42px;
+  height: 46px;
+  flex: 0 0 42px;
+  place-items: center;
+  border: 1px solid rgba(184,243,91,.35);
+  border-radius: 13px;
+  background: rgba(184,243,91,.07);
+  color: #b8f35b;
+}
+
+.smartmoney-calculator-title-icon .calculator-fab-screen {
+  top: 7px;
+  left: 8px;
+  right: 8px;
+  height: 8px;
+}
+
+.smartmoney-calculator-title-icon .calculator-fab-keys {
+  left: 8px;
+  right: 8px;
+  bottom: 7px;
+  grid-template-columns: repeat(2, 5px);
+  gap: 4px;
+}
+
+.smartmoney-calculator-title-icon .calculator-fab-keys i {
+  width: 5px;
+  height: 4px;
+}
+
+.smartmoney-calculator-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  transform: none;
+  text-align: center;
+}
+
+.smartmoney-calculator-close:hover {
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .smartmoney-calculator-header {
+    padding-right: 42px;
+  }
+}
+
+.smartmoney-calculator-title > div > span {
+  color: #b8f35b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+
+/* =========================================================
+   CALCULATOR UI POLISH
+========================================================= */
+
+.smartmoney-calculator-modal .simulator-container {
+  gap: 16px;
+}
+
+.smartmoney-calculator-modal .simulator-form,
+.smartmoney-calculator-modal .smart-insight {
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.16);
+}
+
+.smartmoney-calculator-modal .simulator-form {
+  padding: 22px;
+  border-color: #2b3a33;
+  background: rgba(8,14,11,.82);
+}
+
+.smartmoney-calculator-modal .simulator-form .input-group {
+  gap: 7px;
+}
+
+.smartmoney-calculator-modal .simulator-form .input-group label {
+  color: #c7d2cc;
+  font-size: 11px;
+  letter-spacing: .2px;
+}
+
+.smartmoney-calculator-modal .simulator-form input,
+.smartmoney-calculator-modal .simulator-form select {
+  min-height: 48px;
+  border-radius: 12px;
+  border-color: #2c3c34;
+  background: #08100c;
+}
+
+.smartmoney-calculator-modal .simulator-form input[readonly] {
+  color: #b8f35b;
+  font-weight: 800;
+}
+
+.smartmoney-calculator-modal .risk-box {
+  padding: 15px 16px;
+  border-radius: 13px;
+}
+
+.smartmoney-calculator-modal .calculate-btn {
+  min-height: 50px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.smartmoney-calculator-modal .smart-insight {
+  padding: 24px;
+  border-color: rgba(184,243,91,.24);
+  background:
+    linear-gradient(145deg, rgba(184,243,91,.07), rgba(10,17,13,.98));
+}
+
+.smartmoney-calculator-close span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  line-height: 38px;
+  text-align: center;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 760px) {
+  .smartmoney-calculator-modal {
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  .smartmoney-calculator-modal .simulator-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   SMARTMONEY CALCULATOR — GREEN / BLACK REDESIGN
+========================================================= */
+
+.smartmoney-calculator-modal {
+  width: min(980px, 100%);
+  padding: 0;
+  border-color: rgba(184,243,91,.22);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 8% 0%, rgba(184,243,91,.12), transparent 28%),
+    linear-gradient(145deg, #0b120f 0%, #070c0a 100%);
+  box-shadow: 0 40px 120px rgba(0,0,0,.7), 0 0 0 1px rgba(255,255,255,.02) inset;
+}
+
+.smartmoney-calculator-header {
+  margin: 0;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid rgba(184,243,91,.10);
+}
+
+.smartmoney-calculator-title-icon {
+  width: 48px;
+  height: 52px;
+  border-color: rgba(184,243,91,.42);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(184,243,91,.13), rgba(184,243,91,.025));
+  box-shadow: 0 0 28px rgba(184,243,91,.07);
+}
+
+.smartmoney-calculator-title h2 {
+  margin-top: 5px;
+  font-size: 25px;
+  letter-spacing: -.5px;
+}
+
+.smartmoney-calculator-title p {
+  font-size: 11px;
+}
+
+.smartmoney-calculator-close {
+  border-color: #2d3d34;
+  border-radius: 12px;
+  background: #0c1511;
+}
+
+.smartmoney-calculator-modal .simulator-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr);
+  gap: 0;
+  margin: 0;
+  padding: 22px;
+  background: rgba(4,8,6,.55);
+}
+
+.smartmoney-calculator-modal .simulator-form,
+.smartmoney-calculator-modal .smart-insight {
+  min-height: 100%;
+  border-radius: 20px;
+}
+
+.smartmoney-calculator-modal .simulator-form {
+  padding: 22px;
+  border: 1px solid #26362e;
+  background: linear-gradient(160deg, rgba(15,24,19,.98), rgba(8,14,11,.98));
+  box-shadow: none;
+}
+
+.smartmoney-calculator-modal .simulator-form::before {
+  content: "CALCULATOR INPUTS";
+  display: block;
+  margin-bottom: 18px;
+  color: #b8f35b;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+}
+
+.smartmoney-calculator-modal .simulator-form .input-group {
+  margin-bottom: 14px;
+}
+
+.smartmoney-calculator-modal .simulator-form .input-group label {
+  margin-bottom: 7px;
+  color: #cbd5cf;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.smartmoney-calculator-modal .simulator-form input,
+.smartmoney-calculator-modal .simulator-form select {
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid #2a3a32;
+  border-radius: 12px;
+  background: #070e0a;
+  color: #f1f6f3;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.smartmoney-calculator-modal .simulator-form input:focus,
+.smartmoney-calculator-modal .simulator-form select:focus {
+  border-color: rgba(184,243,91,.65);
+  background: #0a120e;
+  box-shadow: 0 0 0 3px rgba(184,243,91,.07);
+}
+
+.smartmoney-calculator-modal .simulator-form input[readonly] {
+  color: #b8f35b;
+  background: rgba(184,243,91,.045);
+}
+
+.smartmoney-calculator-modal .form-row {
+  gap: 12px;
+}
+
+.smartmoney-calculator-modal .rate-status {
+  margin-top: 6px;
+  color: #64736a;
+  font-size: 9px;
+}
+
+.smartmoney-calculator-modal .risk-box {
+  margin-top: 5px;
+  padding: 14px 15px;
+  border: 1px solid #26372e;
+  border-radius: 14px;
+  background: #0a120e;
+}
+
+.smartmoney-calculator-modal .risk-box-header {
+  margin-bottom: 6px;
+}
+
+.smartmoney-calculator-modal .risk-label {
+  color: #aab7b0;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+
+.smartmoney-calculator-modal .risk-value {
+  font-size: 11px;
+}
+
+.smartmoney-calculator-modal .risk-description {
+  color: #748179;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.smartmoney-calculator-modal .calculate-btn {
+  min-height: 52px;
+  margin-top: 5px;
+  border-radius: 13px;
+  background: #b8f35b;
+  color: #071006;
+  font-size: 11px;
+  font-weight: 900;
+  box-shadow: 0 12px 28px rgba(184,243,91,.10);
+}
+
+.smartmoney-calculator-modal .calculate-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 15px 32px rgba(184,243,91,.16);
+}
+
+.smartmoney-calculator-modal .simulator-result-wrapper {
+  padding-left: 14px;
+}
+
+.smartmoney-calculator-modal .smart-insight {
+  padding: 24px;
+  border: 1px solid rgba(184,243,91,.23);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(184,243,91,.11), transparent 34%),
+    linear-gradient(155deg, rgba(14,25,19,.98), rgba(7,13,10,.98));
+  box-shadow: none;
+}
+
+.smartmoney-calculator-modal .smart-insight-top {
+  margin-bottom: 22px;
+}
+
+.smartmoney-calculator-modal .smart-insight-label {
+  font-size: 9px;
+  letter-spacing: 1.7px;
+}
+
+.smartmoney-calculator-modal .smart-insight-risk {
+  padding: 7px 10px;
+  border: 1px solid rgba(184,243,91,.18);
+  background: rgba(184,243,91,.06);
+  font-size: 9px;
+}
+
+.smartmoney-calculator-note {
+  margin: 0;
+  padding: 0 28px 20px;
+  color: #58665e;
+}
+
+@media (max-width: 760px) {
+  .smartmoney-calculator-modal .simulator-container {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+
+  .smartmoney-calculator-modal .simulator-result-wrapper {
+    padding: 14px 0 0;
+  }
+
+  .smartmoney-calculator-header {
+    padding: 20px 20px 17px;
+  }
+
+  .smartmoney-calculator-note {
+    padding: 0 20px 17px;
+  }
+}

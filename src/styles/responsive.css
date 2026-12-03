@@ -1,0 +1,118 @@
+/* =========================
+   SMARTMONEY RESPONSIVE
+========================= */
+
+
+/* =========================
+   TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+  .feature-grid,
+  .investment-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .simulator-container {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-insight-container {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+  .feature-grid,
+  .investment-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .simulator-section {
+    padding: 70px 0;
+  }
+
+  .simulator-container {
+    gap: 20px;
+  }
+
+  .comparison-insight-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .simulator-description {
+    font-size: 14px;
+  }
+
+  .result-card {
+    padding: 24px;
+  }
+
+  .smart-insight {
+    padding: 20px;
+  }
+
+  .smart-insight-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-card {
+    padding: 24px;
+  }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+  .section-heading h2 {
+    font-size: 26px;
+  }
+
+  .simulator-form {
+    padding: 20px;
+  }
+
+  .result-card {
+    padding: 20px;
+  }
+
+  .comparison-card {
+    padding: 20px;
+  }
+
+  .smart-insight {
+    padding: 18px;
+  }
+
+  .smart-insight h3 {
+    font-size: 19px;
+  }
+
+  .smart-insight-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+}

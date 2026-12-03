@@ -1,0 +1,161 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0b0f0e;
+  color: #f4f7f5;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* =========================
+   APP BACKGROUND
+========================= */
+
+.app {
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      #123c2c 0%,
+      transparent 30%
+    ),
+    #0b0f0e;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+main {
+  width: 84%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+
+/* =========================
+   COMMON SECTION STYLES
+========================= */
+
+.eyebrow {
+  color: #b8f35b;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  width: 100%;
+
+  text-align: center;
+
+  margin: 0 auto 50px;
+}
+
+.section-heading h2 {
+  font-size: 42px;
+
+  line-height: 1.1;
+
+  letter-spacing: -1.5px;
+
+  white-space: nowrap;
+}
+
+.section-description {
+  margin-top: 15px;
+
+  color: #89958f;
+
+  line-height: 1.6;
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+  padding: 14px 22px;
+
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.primary-btn {
+  border: none;
+
+  background: #b8f35b;
+  color: #0b0f0e;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(184, 243, 91, 0.18);
+}
+
+.secondary-btn {
+  border: 1px solid #3b4943;
+
+  background: transparent;
+
+  color: white;
+
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.secondary-btn:hover {
+  border-color: #b8f35b;
+
+  color: #b8f35b;
+}
+
+
+/* =========================
+   SCROLL TARGET OFFSET
+========================= */
+
+#dashboard,
+#simulator,
+#investments,
+#goals {
+  scroll-margin-top: 90px;
+}

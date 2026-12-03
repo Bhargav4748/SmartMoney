@@ -1,0 +1,114 @@
+/* SmartMoney theme: black base, SmartMoney green, white text, a restrained green glow. */
+
+:root {
+  --bg: #040706;
+  --panel: #0a110d;
+  --raised: #101a14;
+  --raised-2: #16231b;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --text: #f3f7f4;
+  --muted: #93a49b;
+  --faint: #62726a;
+
+  --green: #34e27f;
+  --green-deep: #1f9c57;
+  --green-ink: #03150b;
+  --glow: rgba(52, 226, 127, 0.16);
+  --glow-strong: rgba(52, 226, 127, 0.34);
+
+  --amber: #f2b94b;
+  --coral: #ff7a66;
+
+  --radius-panel: 20px;
+  --radius-control: 11px;
+  --radius-pill: 999px;
+
+  --font: 'Bricolage Grotesque', 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --sidebar: 236px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60rem 32rem at 88% -6%, var(--glow), transparent 62%);
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+
+a {
+  color: var(--green);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--green);
+  color: var(--green-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

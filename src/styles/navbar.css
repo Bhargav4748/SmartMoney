@@ -1,0 +1,89 @@
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+  height: 80px;
+  padding: 0 8%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  border-bottom: 1px solid #26332e;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(11, 15, 14, 0.92);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 10px;
+
+  background: #b8f35b;
+  color: #0b0f0e;
+
+  font-weight: 800;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  color: #aeb9b4;
+  text-decoration: none;
+  font-size: 14px;
+
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #b8f35b;
+}
+
+.nav-tool-button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #aeb9b4;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.nav-tool-button:hover {
+  color: #b8f35b;
+}
+
+@media (max-width: 700px) {
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-links a,
+  .nav-tool-button {
+    font-size: 12px;
+  }
+}

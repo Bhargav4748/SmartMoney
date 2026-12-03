@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SmartMoney</string>
+    <string name="title_activity_main">SmartMoney</string>
+    <string name="package_name">com.bhargav.smartmoney</string>
+    <string name="custom_url_scheme">com.bhargav.smartmoney</string>
+</resources>
